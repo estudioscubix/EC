@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Monitor de Flujos</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0F1518">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Monitor Cubix">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{--ground:#0F1518;--surface:#18211F;--surface2:#212B29;--ink:#EAF2EF;--ink2:#9BB0A9;--line:#2A3733;
+  --accent:#4FB89A;--crit:#E4776B;--warn:#E0A94A;--info:#7FA0D0;--ok:#54C08A;--pend:#7C8A86;
+  --serif:"Fraunces",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",monospace;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 12px 30px -16px rgba(0,0,0,.7);}
+:root[data-theme=light]{--ground:#F5F8F6;--surface:#fff;--surface2:#EDF2EF;--ink:#16201C;--ink2:#5A6C66;--line:#E0E8E4;--accent:#2E9E7E;}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:940px;margin:0 auto;padding:clamp(22px,4vw,52px) clamp(16px,4vw,34px) 80px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin:0 0 8px}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,5vw,48px);margin:0;letter-spacing:-.01em}
+.status{display:inline-flex;align-items:center;gap:9px;margin:14px 0 0;font-size:15px}
+.status .led{width:11px;height:11px;border-radius:50%;background:var(--crit);box-shadow:0 0 0 4px color-mix(in srgb,var(--crit) 22%,transparent)}
+.sub{color:var(--ink2);margin:12px 0 0;max-width:64ch;font-size:14.5px}
+.banner{margin:18px 0 0;padding:12px 16px;border:1px solid var(--warn);border-radius:11px;background:color-mix(in srgb,var(--warn) 12%,transparent);font-family:var(--mono);font-size:12.5px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 0}
+.btn{font-family:var(--mono);font-size:12.5px;letter-spacing:.02em;border-radius:10px;padding:10px 16px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;gap:8px;transition:.15s}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--ground);font-weight:600}
+.btn:active{transform:translateY(1px)}
+.verify-note{font-family:var(--mono);font-size:11.5px;color:var(--ink2);flex-basis:100%;margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:28px 0}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px 18px;box-shadow:var(--shadow)}
+.tile .n{font-family:var(--serif);font-size:30px;line-height:1}.tile .l{font-family:var(--mono);font-size:10px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2);margin-top:7px}
+.cards{display:grid;gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:18px 20px;box-shadow:var(--shadow)}
+.card.critical{border-color:var(--crit)} .card.pending{opacity:.82;border-style:dashed}
+.ch{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.badge{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--b);border:1px solid var(--b);border-radius:999px;padding:2px 9px}
+.card h3{font-family:var(--serif);font-size:19px;font-weight:500;margin:8px 0 3px}
+.url{font-family:var(--mono);font-size:11.5px;color:var(--ink2);text-decoration:none;word-break:break-all}.url:hover{color:var(--accent)}
+.score{flex:none;width:52px;height:52px;border-radius:50%;border:3px solid var(--ring);display:flex;align-items:center;justify-content:center;background:var(--surface)}
+.score.pend{border-style:dashed} .score b{font-family:var(--serif);font-size:19px}
+.meta{font-family:var(--mono);font-size:11.5px;color:var(--ink2);margin:12px 0 6px}
+.hist{display:flex;align-items:center;gap:4px;margin:8px 0 12px;flex-wrap:wrap}
+.hl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);margin-right:6px}
+.dot{width:9px;height:9px;border-radius:2px;display:inline-block}
+.fl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13.5px}
+.fl li{display:flex;gap:9px;align-items:baseline} .fdot{width:8px;height:8px;border-radius:50%;flex:none;margin-top:5px}
+.fl li.ok{color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 6px}
+.chip{font-family:var(--mono);font-size:11.5px;letter-spacing:.03em;color:var(--ink2);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;transition:.15s}
+.chip:hover{color:var(--ink);border-color:var(--accent)}
+.chip.on{color:var(--ground);background:var(--accent);border-color:var(--accent);font-weight:600}
+.cled{width:8px;height:8px;border-radius:50%;display:inline-block}
+.proj{margin:26px 0 0}
+.proj.hide{display:none}
+.ph{display:flex;align-items:center;gap:10px;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.pled{width:10px;height:10px;border-radius:50%;flex:none}
+.ph h2{font-family:var(--serif);font-weight:500;font-size:22px;margin:0}
+.pstat{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2);margin-left:auto}
+footer{margin-top:40px;border-top:1px solid var(--line);padding-top:18px;color:var(--ink2);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">Extudios Cubix · Monitor de Flujos</p>
+  <h1>Salud de las automatizaciones</h1>
+  <div class="status"><span class="led"></span><b>Hay un flujo caído</b></div>
+  <p class="sub">Vigila los flujos automáticos de tus proyectos y avisa cuando alguno se rompe o se frena. Elegí un proyecto para ver solo sus conexiones. Última verificación: <b>2026-09-14 09:00</b>.</p>
+  <div class="banner">Flujos caídos: NC — Dra. Cubillas → Emails de bienvenida (Apps Script). ✅ Email enviado a estudioscubix@gmail.com</div>
+  <div class="controls">
+    <button class="btn" id="btnVerify" type="button">↻ Volver a verificar</button>
+    <button class="btn primary" id="btnResolve" type="button">✓ Marcar resuelto</button>
+    <span class="verify-note" id="verifyNote"></span>
+  </div>
+  <div class="tiles"><div class="tile"><div class="n">1</div><div class="l">Proyectos</div></div><div class="tile"><div class="n">4</div><div class="l">Flujos vigilados</div></div><div class="tile"><div class="n">89</div><div class="l">Salud promedio</div></div><div class="tile"><div class="n">1</div><div class="l">Caídos</div></div><div class="tile"><div class="n">0</div><div class="l">Atención</div></div><div class="tile"><div class="n">0</div><div class="l">Pendientes</div></div></div>
+  <div class="chips"><button class="chip on" data-proj="todos">Todos</button><button class="chip" data-proj="nc"><span class="cled" style="background:var(--crit)"></span>NC — Dra. Cubillas</button></div>
+  <div id="secs"><section class="proj" data-proj="nc">
+          <div class="ph"><span class="pled" style="background:var(--crit)"></span>
+            <h2>NC — Dra. Cubillas</h2><span class="pstat">1 caído(s)</span></div>
+          <div class="cards"><article class="card critical" id="flow-nc-bienvenidas" data-score="55" data-lastfail="2026-09-14T06:04:00-03:00" data-window="26">
+      <div class="ch">
+        <div><span class="badge" style="--b:var(--crit)">CAÍDO</span>
+          <h3>Emails de bienvenida (Apps Script)</h3></div>
+        <div class="score" style="--ring:var(--crit)"><b>55</b></div>
+      </div><div class="meta">Casilla vigilada: dra.nataliacubillas@gmail.com</div>
+      <div class="hist"><span class="hl">Historial</span><span class="dot" title="2026-09-13 16:18" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 16:21" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 16:27" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 16:40" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 17:05" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 18:15" style="background:var(--ok)"></span><span class="dot" title="2026-09-14 09:00" style="background:var(--crit)"></span></div>
+      <ul class="fl"><li><span class="fdot" style="background:var(--crit)"></span>Llegaron 1 aviso(s) de fallo de Apps Script (últimas 26 h). Último: “Summary of failures for Google Apps Script: NC Autom” — 14/09 06:04.</li></ul>
+    </article><article class="card ok" data-score="100">
+      <div class="ch">
+        <div><span class="badge" style="--b:var(--ok)">OK</span>
+          <h3>Workflow n8n (Calendar → Sheet)</h3></div>
+        <div class="score" style="--ring:var(--ok)"><b>100</b></div>
+      </div><div class="meta">Vía &quot;Error Workflow&quot; de n8n (email al estudio) + resultado en el Sheet</div>
+      <div class="hist"><span class="hl">Historial</span><span class="dot" title="2026-09-13 16:18" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 16:21" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 16:27" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 16:40" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 17:05" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 18:15" style="background:var(--ok)"></span><span class="dot" title="2026-09-14 09:00" style="background:var(--ok)"></span></div>
+      <ul class="fl"><li><span class="fdot" style="background:var(--ok)"></span>Sin errores de n8n reportados en las últimas 26 h. La cuota/frescura se ve en el flujo del Sheet.</li></ul>
+    </article><article class="card ok" data-score="100">
+      <div class="ch">
+        <div><span class="badge" style="--b:var(--ok)">OK</span>
+          <h3>Base de pacientes (Sheet vivo)</h3><a class="url" href="https://docs.google.com/spreadsheets/d/1WZsppMOWkEqC6pDgu9VZNvpO2NZGt6vzLhdvHvrpzho" target="_blank" rel="noopener">https://docs.google.com/spreadsheets/d/1WZsppMOWkEqC6pDgu9VZNvpO2NZGt6vzLhdvHvrpzho</a></div>
+        <div class="score" style="--ring:var(--ok)"><b>100</b></div>
+      </div><div class="meta">4 filas de pacientes</div>
+      <div class="hist"><span class="hl">Historial</span><span class="dot" title="2026-09-13 16:18" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 16:21" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 16:27" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 16:40" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 17:05" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 18:15" style="background:var(--ok)"></span><span class="dot" title="2026-09-14 09:00" style="background:var(--ok)"></span></div>
+      <ul class="fl"><li><span class="fdot" style="background:var(--ok)"></span>Legible (4 filas). Sin columna de fecha detectada para medir frescura.</li></ul>
+    </article><article class="card ok" data-score="100">
+      <div class="ch">
+        <div><span class="badge" style="--b:var(--ok)">OK</span>
+          <h3>Links vitales (Tu Criterio, Agenda…)</h3></div>
+        <div class="score" style="--ring:var(--ok)"><b>100</b></div>
+      </div><div class="meta">2/2 links vivos</div>
+      <div class="hist"><span class="hl">Historial</span><span class="dot" title="2026-09-13 16:18" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 16:21" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 16:27" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 16:40" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 17:05" style="background:var(--ok)"></span><span class="dot" title="2026-09-13 18:15" style="background:var(--ok)"></span><span class="dot" title="2026-09-14 09:00" style="background:var(--ok)"></span></div>
+      <ul class="fl"><li><span class="fdot" style="background:var(--ok)"></span>Cuestionario Tu Criterio: online ✓</li><li><span class="fdot" style="background:var(--ok)"></span>Agenda de turnos (Calendar): online ✓</li></ul>
+    </article></div>
+        </section></div>
+  <footer>Cada corrida suma un cuadrito al historial (verde = sano, ámbar = atención, rojo = caído, gris = sin credencial). Cuando un flujo pasa a rojo, el monitor te avisa por email. Un flujo “pendiente” solo necesita que le cargues su credencial en config.json.<br><br><b>Botones:</b> “Volver a verificar” re-aplica la regla de 26 h en vivo (un flujo caído vuelve a OK solo cuando el último aviso de fallo sale de esa ventana). “Marcar resuelto” es un override manual tuyo cuando ya confirmaste que el flujo funciona; podés Reabrirlo cuando quieras. Los overrides se guardan en este navegador.</footer>
+</div>
+<script>
+(function(){
+  /* ---- filtro de proyectos (original) ---- */
+  var chips=document.querySelectorAll('.chip');
+  var secs=document.querySelectorAll('.proj');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      var sel=chip.getAttribute('data-proj');
+      chips.forEach(function(c){c.classList.toggle('on',c===chip);});
+      secs.forEach(function(s){
+        var show=(sel==='todos'||s.getAttribute('data-proj')===sel);
+        s.classList.toggle('hide',!show);
+      });
+    });
+  });
+
+  /* ---- botones: Volver a verificar + Marcar resuelto ---- */
+  var LS='mc_overrides_v1';
+  var flow=document.getElementById('flow-nc-bienvenidas');
+  var btnResolve=document.getElementById('btnResolve');
+  var btnVerify=document.getElementById('btnVerify');
+  var note=document.getElementById('verifyNote');
+
+  function loadOv(){try{return JSON.parse(localStorage.getItem(LS)||'{}');}catch(e){return {};}}
+  function saveOv(o){try{localStorage.setItem(LS,JSON.stringify(o));}catch(e){}}
+  function p2(n){return (n<10?'0':'')+n;}
+  function fmt(d){return p2(d.getDate())+'/'+p2(d.getMonth()+1)+' '+p2(d.getHours())+':'+p2(d.getMinutes());}
+
+  function setOk(card,label,msg){
+    card.classList.remove('critical');card.classList.add('ok');card.dataset.score='100';
+    var b=card.querySelector('.badge');b.textContent=label;b.style.setProperty('--b','var(--ok)');
+    var s=card.querySelector('.score');s.style.setProperty('--ring','var(--ok)');s.querySelector('b').textContent='100';
+    card.querySelector('.fl').innerHTML='<li class="ok"><span class="fdot" style="background:var(--ok)"></span>'+msg+'</li>';
+  }
+  function setDown(card){
+    card.classList.add('critical');card.classList.remove('ok');card.dataset.score='55';
+    var b=card.querySelector('.badge');b.textContent='CAÍDO';b.style.setProperty('--b','var(--crit)');
+    var s=card.querySelector('.score');s.style.setProperty('--ring','var(--crit)');s.querySelector('b').textContent='55';
+    card.querySelector('.fl').innerHTML='<li><span class="fdot" style="background:var(--crit)"></span>Llegaron 1 aviso(s) de fallo de Apps Script (últimas 26 h). Último: “Summary of failures for Google Apps Script: NC Autom” — 14/09 06:04.</li>';
+  }
+
+  function recompute(){
+    var cards=document.querySelectorAll('.card');
+    var crit=0,sum=0,n=0;
+    cards.forEach(function(c){if(c.classList.contains('critical'))crit++;sum+=Number(c.dataset.score||0);n++;});
+    var avg=n?Math.round(sum/n):0;
+    var t=document.querySelectorAll('.tile .n');
+    if(t[2])t[2].textContent=avg;
+    if(t[3])t[3].textContent=crit;
+    var led=document.querySelector('.status .led');
+    var st=document.querySelector('.status b');
+    var banner=document.querySelector('.banner');
+    if(crit>0){
+      led.style.background='var(--crit)';led.style.boxShadow='0 0 0 4px color-mix(in srgb,var(--crit) 22%,transparent)';
+      st.textContent='Hay un flujo caído';banner.style.display='';
+    }else{
+      led.style.background='var(--ok)';led.style.boxShadow='0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent)';
+      st.textContent='Todo en orden';banner.style.display='none';
+    }
+    var col=crit>0?'var(--crit)':'var(--ok)';
+    var pled=document.querySelector('.proj[data-proj=nc] .pled');
+    var chipled=document.querySelector('.chip[data-proj=nc] .cled');
+    var pstat=document.querySelector('.proj[data-proj=nc] .pstat');
+    if(pled)pled.style.background=col;
+    if(chipled)chipled.style.background=col;
+    if(pstat)pstat.textContent=crit>0?(crit+' caído(s)'):'todo OK';
+  }
+
+  function hrsSinceFail(){
+    var lf=new Date(flow.dataset.lastfail);
+    return (Date.now()-lf.getTime())/3600000;
+  }
+
+  function render(){
+    var ov=loadOv();
+    var win=Number(flow.dataset.window||26);
+    if(ov.ncResolved){
+      setOk(flow,'RESUELTO','Marcado como resuelto por vos — '+ov.ncResolved+'. (Override manual)');
+      btnResolve.textContent='↺ Reabrir';btnResolve.classList.remove('primary');
+    }else if(hrsSinceFail()>=win){
+      setOk(flow,'OK','Sin avisos de fallo en las últimas '+win+' h. El aviso del 14/09 06:04 salió de la ventana.');
+      btnResolve.textContent='✓ Marcar resuelto';btnResolve.classList.add('primary');
+    }else{
+      setDown(flow);
+      btnResolve.textContent='✓ Marcar resuelto';btnResolve.classList.add('primary');
+    }
+    recompute();
+  }
+
+  btnResolve.addEventListener('click',function(){
+    var ov=loadOv();
+    if(ov.ncResolved){delete ov.ncResolved;saveOv(ov);render();note.textContent='Reabierto. Vuelve a mostrar el estado real.';}
+    else{ov.ncResolved=fmt(new Date());saveOv(ov);render();note.textContent='Marcado como resuelto ✓';}
+  });
+
+  btnVerify.addEventListener('click',function(){
+    render();
+    var subB=document.querySelector('.sub b');
+    if(subB)subB.textContent=fmt(new Date())+' (local)';
+    var ov=loadOv();
+    var win=Number(flow.dataset.window||26);
+    if(ov.ncResolved){note.textContent='Verificado (con resolución manual activa).';}
+    else if(hrsSinceFail()<win){
+      var falta=Math.max(1,Math.ceil(win-hrsSinceFail()));
+      note.textContent='Verificado. El aviso del 14/09 06:04 sigue en la ventana de '+win+' h (faltan ~'+falta+' h para que se limpie solo).';
+    }else{note.textContent='Verificado. Sin avisos en la ventana → OK.';}
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
