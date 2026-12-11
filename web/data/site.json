@@ -1,0 +1,31 @@
+{
+  "version": "0.4.0",
+  "buildDate": "2026-12-11",
+  "name": "Estudios Cubix",
+  "tagline": "Un ecosistema creativo y tecnológico",
+  "mode": "local-privado",
+  "contact": {
+    "channelsConfirmed": false,
+    "note": "Los canales oficiales de contacto todavía no están confirmados para publicación. Mientras tanto, el formulario genera un mensaje que se copia o se descarga; esta versión no envía nada."
+  },
+  "nav": [
+    { "id": "inicio", "label": "Inicio", "href": "#/" },
+    { "id": "servicios", "label": "Servicios", "href": "#/servicios", "children": [
+      { "label": "CubixBrand", "desc": "Branding estratégico", "href": "#/servicios/cubixbrand" },
+      { "label": "Cubix Web", "desc": "Presencia web a medida", "href": "#/servicios/cubix-web" },
+      { "label": "Cubix Agentes", "desc": "Agentes conversacionales", "href": "#/servicios/cubix-agentes" }
+    ]},
+    { "id": "productos", "label": "Productos", "href": "#/productos", "children": [
+      { "label": "Cubix Motion", "desc": "Videos educativos con estilos propios", "href": "#/productos/cubix-motion" },
+      { "label": "Semáforo Cubix", "desc": "Diagnóstico rápido de un negocio", "href": "#/productos/semaforo-cubix" }
+    ]},
+    { "id": "recursos", "label": "Recursos", "href": "#/recursos", "children": [
+      { "label": "Motion", "desc": "Estilos y guías de video", "href": "#/recursos/motion" },
+      { "label": "Diseño", "desc": "Próximamente", "href": "#/recursos/diseno" },
+      { "label": "Inteligencia artificial", "desc": "Próximamente", "href": "#/recursos/ia" }
+    ]},
+    { "id": "proyectos", "label": "Proyectos", "href": "#/proyectos" },
+    { "id": "club", "label": "CubixCLUB", "href": "#/club" },
+    { "id": "contacto", "label": "Contacto", "href": "#/contacto" }
+  ]
+}

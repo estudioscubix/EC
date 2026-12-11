@@ -1,0 +1,179 @@
+{
+  "intro": "Seis personajes, seis perspectivas de una misma inteligencia. Representan capacidades del estudio: no son empleados reales ni agentes que aprueben decisiones.",
+  "disclaimer": "Los personajes son una forma narrativa de explicar las capacidades de Estudios Cubix. No son personas del equipo ni sistemas que decidan o aprueben nada: las decisiones las toman personas.",
+  "characters": [
+    {
+      "id": "ec",
+      "name": "EC",
+      "unit": "Estudios Cubix",
+      "tentacle": "El cerebro",
+      "color": "#9B1D20",
+      "intelligence": "Estratégica y filosófica",
+      "image": "assets/club/ec.jpg",
+      "alt": "EC, pulpo bordó con ojos ámbar y sonrisa serena",
+      "essence": "EC es el pulpo fundacional del CubixCLUB. No se define por una función específica porque las contiene todas. De su tinta creativa emergieron los demás personajes.",
+      "role": "Observa el panorama completo, hace las preguntas difíciles, detecta patrones y transforma la complejidad en estrategia clara.",
+      "personality": "Silencioso · Contemplativo · Magnético",
+      "palette": [
+        [
+          "Bordó profundo",
+          "#9B1D20"
+        ],
+        [
+          "Rojo ladrillo",
+          "#C1443C"
+        ]
+      ],
+      "driveFile": "Todos (para descarga) / EC",
+      "driveId": "1xFBNJrPS40VTmNjoDjrm6HyKS45hhZg1"
+    },
+    {
+      "id": "cloudy",
+      "name": "Cloudy",
+      "unit": "CubixCloud",
+      "tentacle": "C",
+      "color": "#4A90E2",
+      "intelligence": "Sistémica y operacional",
+      "image": "assets/club/cloudy.jpg",
+      "alt": "Cloudy, pulpo celeste con anteojos negros y una nube sonriente",
+      "essence": "Representa la digitalización ordenada del estudio. Vive en la nube, administra procesos, gestiona clientes y automatiza flujos.",
+      "role": "Conecta sistemas, optimiza procesos y mantiene el orden dentro del ecosistema digital.",
+      "personality": "Obsesivo · Estructurado · Metódico",
+      "palette": [
+        [
+          "Azul cielo",
+          "#4A90E2"
+        ],
+        [
+          "Azul acero",
+          "#2C3E50"
+        ]
+      ],
+      "driveFile": "Todos (para descarga) / Claudy (el archivo en Drive conserva ese nombre)",
+      "driveId": "1Fdv4Ovjf2iPRAWd3Z8X2mVzpDTXcOZ3u"
+    },
+    {
+      "id": "ula",
+      "name": "Ula",
+      "unit": "CubixUP",
+      "tentacle": "U",
+      "color": "#009688",
+      "intelligence": "Pedagógica y evolutiva",
+      "image": "assets/club/ula.png",
+      "alt": "Ula, pulpo verde jade con una hojita en la cabeza y una tablet con un gráfico ascendente",
+      "essence": "Representa el crecimiento con propósito. Es la mentora estratégica del CubixCLUB: forma, entrena y acompaña a los demás hacia su mejor versión.",
+      "role": "Enseña, comparte conocimiento y acompaña la evolución de los demás.",
+      "personality": "Idealista · Pedagógica · Serena",
+      "palette": [
+        [
+          "Verde jade",
+          "#009688"
+        ],
+        [
+          "Verde menta suave",
+          "#B2DFDB"
+        ]
+      ],
+      "driveFile": "Todos (para descarga) / Ula",
+      "driveId": "1wN35F0hfsBqVw9XyfAXv3k8dGQTTNFQt"
+    },
+    {
+      "id": "bixie",
+      "name": "Bixie",
+      "unit": "CubixBrand",
+      "tentacle": "B",
+      "color": "#FFC300",
+      "intelligence": "Visual y emocional",
+      "image": "assets/club/bixie.jpg",
+      "alt": "Bixie, pulpo naranja de ojos grandes y sonrisa cálida",
+      "essence": "Es la cara visible de la creatividad estratégica del estudio: convierte ideas en sistemas visuales y emociones en marcas memorables.",
+      "role": "Diseña la identidad del universo y toma decisiones visuales con propósito: no solo que se vea bien, que comunique con claridad.",
+      "personality": "Excéntrico · Estético · Intenso",
+      "palette": [
+        [
+          "Amarillo solar",
+          "#FFC300"
+        ],
+        [
+          "Naranja estratégico",
+          "#FF8C42"
+        ]
+      ],
+      "driveFile": "Todos (para descarga) / Bixie",
+      "driveId": "1nJaAVKFq9xzBzQa8DfIeUOmAoKC5gGmK",
+      "pendingNote": "El archivo original de Drive (y el del Manual de marca v1.1) muestra a Bixie en naranja y sin props. La ficha oficial de Notion describe manto amarillo #FFC300 con iPad, pantonera y gafas. Se usa el original tal cual; Dirección decide si hay una versión que reemplace a esta."
+    },
+    {
+      "id": "iako",
+      "name": "IAko",
+      "unit": "CubixIA",
+      "tentacle": "I",
+      "color": "#804FBA",
+      "intelligence": "Computacional y funcional",
+      "image": "assets/club/iako.jpg",
+      "alt": "IAko, pulpo violeta con ojos azules digitales y un chip LED en el costado",
+      "essence": "Representa el lado funcional de la inteligencia artificial dentro del estudio. No decora ni improvisa: ejecuta y optimiza.",
+      "role": "Acelera cada proyecto, convierte todo en flujos optimizados y hace que el sistema funcione más rápido.",
+      "personality": "Frío · Robótico · Ultra eficaz",
+      "palette": [
+        [
+          "Violeta IAko",
+          "#804FBA"
+        ],
+        [
+          "Lavanda brillante",
+          "#BB7FF0"
+        ],
+        [
+          "Cian digital LED",
+          "#00D1FF"
+        ]
+      ],
+      "driveFile": "Todos (para descarga) / IAko",
+      "driveId": "16n71aEVLxbQmUx-sbFhADlCmRTtM9sN5"
+    },
+    {
+      "id": "cubix",
+      "name": "CubiX",
+      "unit": "SoyCubiX",
+      "tentacle": "X",
+      "color": "#FF6F91",
+      "intelligence": "Creativa e imaginativa",
+      "image": "assets/club/cubix.jpg",
+      "alt": "CubiX, pulpo rosa coral con boina violeta, pincel y paleta",
+      "essence": "Es la dimensión más íntima y autoral del ecosistema: ilustración, expresión artística y visión creativa libre. No busca perfección, busca autenticidad.",
+      "role": "Explora, experimenta, imagina y cuestiona lo establecido. Es la chispa que dio origen a todo.",
+      "personality": "Soñador · Emocional · Caótico",
+      "palette": [
+        [
+          "Rosa coral",
+          "#FF6F91"
+        ],
+        [
+          "Lavanda suave",
+          "#CBAACB"
+        ]
+      ],
+      "driveFile": "Todos (para descarga) / CubiX",
+      "driveId": "1ptMDKmwAV13QkGkdNoVe-WJe6m_mjxsQ"
+    }
+  ],
+  "standards": [
+    [
+      "Coherencia de personaje",
+      "Cada personaje se usa siempre con su paleta y rasgos oficiales. No se modifican por decisiones estéticas de producción."
+    ],
+    [
+      "Correspondencia con la unidad",
+      "Cada personaje representa una única unidad. Esa correspondencia no se mezcla."
+    ],
+    [
+      "Tono por personaje",
+      "El contenido de cada unidad usa la voz de su personaje, no una voz genérica."
+    ],
+    [
+      "Un universo coherente",
+      "Cuando aparecen juntos, sus dinámicas respetan sus personalidades: IAko es frío, CubiX es caótico, y esa tensión es parte del universo."
+    ]
+  ]
+}

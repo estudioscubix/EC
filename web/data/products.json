@@ -1,0 +1,66 @@
+{
+  "intro": "Productos propios del estudio. Cada uno muestra su estado real: lo que existe hoy y lo que todavía no.",
+  "items": [
+    {
+      "id": "cubix-motion",
+      "name": "Cubix Motion",
+      "unit": "CubixIA",
+      "color": "#804FBA",
+      "status": "en-desarrollo",
+      "statusNote": "Hoy produce videos para el estudio y sus proyectos. La comercialización todavía no está habilitada.",
+      "short": "Sistema de producción de videos educativos con estilos visuales propios, dibujados con código.",
+      "summary": "Cubix Motion es el sistema con el que el estudio produce videos verticales que explican cómo funcionan las cosas. Cada estilo es un lenguaje visual propio; cada video enseña algo.",
+      "can": [
+        "Explorar una biblioteca de estilos y formatos reales, con ejemplos producidos",
+        "Elegir un estilo y preparar un brief de producción estructurado (en esta web)",
+        "Ver producciones propias del estudio (selección en evaluación)"
+      ],
+      "cannot": [
+        "Generar el video desde esta web: el motor audiovisual todavía no está conectado",
+        "Comprar o descargar el producto: la venta está pospuesta",
+        "Elegir estilos que no tengan un video propio de ejemplo"
+      ],
+      "link": { "label": "Entrar a Cubix Motion", "href": "#/motion" },
+      "facts": [
+        ["Formato de salida", "Vertical 9:16 · 1080×1920 · 30 fps"],
+        ["Sonido", "Música y efectos propios; sin locución por defecto"],
+        ["Duración", "La define el tema"],
+        ["Idioma", "Español"]
+      ]
+    },
+    {
+      "id": "semaforo-cubix",
+      "name": "Semáforo Cubix",
+      "unit": "CubixCloud",
+      "color": "#4A90E2",
+      "status": "mvp-privado",
+      "statusNote": "Prototipo con demostración verificada. El acceso es privado: todavía no se abre a clientes.",
+      "short": "Diagnóstico rápido, desde afuera, de la presencia pública de un negocio en seis chequeos con colores.",
+      "summary": "Cargás el nombre de un negocio y la zona; la herramienta busca evidencia en fuentes públicas y devuelve seis resultados con hallazgo y acción, más una acción prioritaria y un informe de una página.",
+      "can": [
+        "Revisar marca y mensaje, presencia y contenido, contacto y reservas, y coherencia de datos básicos",
+        "Marcar cada chequeo como Bien, Mejorable, Falta o Sin verificar",
+        "Generar un informe PDF A4 de una página"
+      ],
+      "cannot": [
+        "Auditar ventas, clientes perdidos ni la atención interna del negocio",
+        "Garantizar que «Bien» signifique que todo está bien: solo indica que desde afuera no se ve un problema",
+        "Usarse todavía con negocios de terceros: falta validarlo con un caso real"
+      ],
+      "link": null,
+      "cta": { "label": "Pedir acceso al piloto", "topic": "semaforo-cubix" },
+      "legend": [
+        { "k": "Bien", "d": "Lo tiene y se ve que funciona.", "c": "#3DBE8B" },
+        { "k": "Mejorable", "d": "Lo tiene, pero a medias o con una falla con evidencia.", "c": "#E0A93B" },
+        { "k": "Falta", "d": "No lo tiene, o hay evidencia clara de que falla.", "c": "#E0584B" },
+        { "k": "Sin verificar", "d": "No se pudo comprobar. Nunca se marca en rojo lo que no se pudo leer.", "c": "#9A9DA6" }
+      ],
+      "facts": [
+        ["Chequeos", "Seis"],
+        ["Entrega", "Pantalla + PDF A4 de una página"],
+        ["Fuentes", "Públicas (web, Instagram, Google Maps)"]
+      ]
+    }
+  ],
+  "more": "Otros productos se suman a este catálogo cuando tengan un estado definido y autorización para mostrarse."
+}

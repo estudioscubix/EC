@@ -1,0 +1,84 @@
+{
+  "briefSchema": "cubix-motion.brief/0.1-borrador",
+  "outputFormats": [
+    {
+      "id": "9x16",
+      "label": "Vertical 9:16",
+      "desc": "1080×1920 · 30 fps · Reels, Shorts, TikTok",
+      "enabled": true
+    },
+    {
+      "id": "1x1",
+      "label": "Cuadrado 1:1",
+      "desc": "No disponible todavía",
+      "enabled": false
+    },
+    {
+      "id": "16x9",
+      "label": "Horizontal 16:9",
+      "desc": "No disponible todavía",
+      "enabled": false
+    }
+  ],
+  "durations": [
+    {
+      "id": "tema",
+      "label": "La define el tema",
+      "desc": "Recomendado: así se trabaja hoy"
+    },
+    {
+      "id": "corta",
+      "label": "Corta",
+      "desc": "Objetivo orientativo: 20–30 s"
+    },
+    {
+      "id": "media",
+      "label": "Media",
+      "desc": "Objetivo orientativo: 30–40 s"
+    },
+    {
+      "id": "larga",
+      "label": "Larga",
+      "desc": "Objetivo orientativo: 45–60 s"
+    }
+  ],
+  "audio": [
+    {
+      "id": "musica-efectos",
+      "label": "Música y efectos propios",
+      "desc": "Sin locución. Es el estándar de los videos actuales.",
+      "enabled": true
+    },
+    {
+      "id": "silencio",
+      "label": "Solo efectos",
+      "desc": "Sin música ni voz.",
+      "enabled": true
+    },
+    {
+      "id": "locucion",
+      "label": "Con locución",
+      "desc": "Requiere acordar idioma, acento, tono y ritmo. Proveedor y gasto de voz deben autorizarse aparte.",
+      "enabled": true,
+      "needsApproval": true
+    }
+  ],
+  "audiences": [
+    {
+      "id": "general",
+      "label": "Público general",
+      "desc": "Una sola idea, palabras de todos los días"
+    },
+    {
+      "id": "tecnico",
+      "label": "Público técnico o profesional",
+      "desc": "Más terminología y detalle"
+    }
+  ],
+  "checks": [
+    "Brief editable: se puede corregir un único campo sin repetir todo.",
+    "Aprobación explícita de Dirección o del cliente antes de producir (GATE 01).",
+    "No se produce ningún fotograma antes de elegir el estilo.",
+    "Temas de salud: sin promesas, sin antes y después, con revisión de un profesional."
+  ]
+}

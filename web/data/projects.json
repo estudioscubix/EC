@@ -1,0 +1,12 @@
+{
+  "intro": "Proyectos y casos de estudio del estudio.",
+  "items": [],
+  "emptyTitle": "Los casos se publican cuando el cliente lo autoriza",
+  "emptyBody": "Por ahora no hay casos de estudio publicados. Trabajamos con clientes reales y no mostramos su marca, sus datos ni sus resultados sin una autorización expresa.",
+  "publishSteps": [
+    { "t": "Autorización", "d": "El cliente aprueba por escrito qué se puede mostrar." },
+    { "t": "Revisión", "d": "Se verifica que no haya datos sensibles, de pacientes o de terceros." },
+    { "t": "Publicación", "d": "Se suma al catálogo con su contexto, su proceso y sus resultados verificables." }
+  ],
+  "alt": { "label": "Mientras tanto: producciones propias de Cubix Motion", "href": "#/motion" }
+}

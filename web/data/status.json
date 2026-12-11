@@ -1,0 +1,8 @@
+{
+  "disponible": { "label": "Disponible", "desc": "Se puede consultar y contratar o usar hoy." },
+  "en-desarrollo": { "label": "En desarrollo", "desc": "Existe y se usa dentro del estudio; todavía no está habilitado para terceros." },
+  "mvp-privado": { "label": "MVP privado", "desc": "Prototipo funcional con demostración verificada; el acceso es privado y por invitación." },
+  "en-preparacion": { "label": "En preparación", "desc": "Planificado; aún no se puede usar ni descargar." },
+  "a-confirmar": { "label": "A confirmar", "desc": "Definido por el estudio; su disponibilidad comercial se confirma al consultar." },
+  "pendiente": { "label": "Pendiente", "desc": "Falta una decisión o autorización." }
+}

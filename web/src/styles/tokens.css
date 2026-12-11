@@ -1,0 +1,39 @@
+/* Tokens · paleta institucional (Manual de marca v1.1) + colores narrativos de CubixCLUB (F02·010) */
+@font-face { font-family: "Syne"; src: url("../../assets/fonts/syne-latin-wght-normal.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "DM Sans"; src: url("../../assets/fonts/dm-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 100 1000; font-style: normal; font-display: swap; }
+
+:root {
+  --ec-negro: #080A0F;
+  --ec-rojo: #C4362A;
+  --ec-blanco: #EEF0F4;
+  --ec-gris: #6B6E78;
+  --ec-linea: #1C1F27;
+  /* derivados de uso en plantillas de EC (boceto informe mensual) */
+  --ec-negro-2: #0F1118;
+  --ec-texto-sec: #9A9DA6;   /* gris legible sobre negro (AA); #6B6E78 queda para detalles decorativos */
+
+  /* CubixCLUB · color narrativo por unidad */
+  --c-ec: #9B1D20;
+  --c-cloudy: #4A90E2;
+  --c-ula: #009688;
+  --c-bixie: #FFC300;
+  --c-iako: #804FBA;
+  --c-cubix: #FF6F91;
+
+  /* estados de producto */
+  --st-ok: #3DBE8B;
+  --st-dev: #E0A93B;
+  --st-private: #8E7CE6;
+  --st-prep: #6BA8E6;
+  --st-hold: #9A9DA6;
+
+  --font-display: "Syne", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --wrap: 1240px;
+  --pad: clamp(1.1rem, 4vw, 2.5rem);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --header-h: 68px;
+  --ease: cubic-bezier(.2,.7,.2,1);
+}

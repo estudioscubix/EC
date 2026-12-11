@@ -1,0 +1,108 @@
+{
+  "intro": "Tres servicios que se apoyan en la misma forma de trabajar: entender primero, construir sistemas y dejarlos listos para operar.",
+  "items": [
+    {
+      "id": "cubixbrand",
+      "name": "CubixBrand",
+      "unit": "CubixBrand",
+      "character": "Bixie",
+      "color": "#FFC300",
+      "status": "disponible",
+      "statusNote": "Es la puerta de entrada para clientes nuevos.",
+      "short": "Branding estratégico como método: se diagnostica el problema real y se arma el acompañamiento a medida.",
+      "summary": "No es un menú de piezas para elegir. CubixBrand parte de un diagnóstico y define con vos qué necesita tu marca para comunicar con claridad, convertir y sostenerse en el tiempo.",
+      "phases": [
+        { "t": "Atracción", "d": "Que te encuentren y entiendan en segundos qué hacés y para quién. Perfil, mensaje y contenido de base." },
+        { "t": "Conversión", "d": "Convertir interés en consultas: posicionamiento, funnel y recorrido hasta el contacto." },
+        { "t": "Entrega", "d": "Una marca lista para operar: sistema visual, recursos y una sesión de cierre, no solo archivos." }
+      ],
+      "includes": [
+        "Diagnóstico inicial de marca, contenido y conversión",
+        "Identidad visual y sistema de marca",
+        "Voz y narrativa de marca",
+        "CubixCare: continuidad creativa mensual dentro de CubixBrand, para que la marca no quede en una carpeta",
+        "Dos rondas de revisión por entregable"
+      ],
+      "notIncludes": [
+        "Servicios sueltos de identidad, voz o cuidado: se trabajan siempre dentro de CubixBrand"
+      ],
+      "forWho": "Profesionales y negocios que ya saben hacer muy bien su trabajo y necesitan que su marca, sus procesos y su comunicación estén a la altura.",
+      "process": [
+        { "t": "Captación y briefing", "d": "Videollamada inicial y formulario estratégico para mapear situación, objetivos y contexto." },
+        { "t": "Diagnóstico y concepto", "d": "Se define el ADN de la marca: arquetipos, valores, audiencia y diferenciadores." },
+        { "t": "Diseño visual", "d": "Lo estratégico se traduce a logo, paleta, tipografías y sistema gráfico." },
+        { "t": "Recursos y sistemas", "d": "Se diseñan los recursos para operar con coherencia en cada punto de contacto." },
+        { "t": "Entrega y activación", "d": "BrandKit organizado y sesión de cierre: se activa una marca lista para operar." }
+      ],
+      "pricing": "A definir en el diagnóstico",
+      "cta": { "label": "Pedir un diagnóstico", "topic": "cubixbrand" }
+    },
+    {
+      "id": "cubix-web",
+      "name": "Cubix Web",
+      "unit": "CubixCloud",
+      "character": "Cloudy",
+      "color": "#4A90E2",
+      "status": "disponible",
+      "statusNote": "Servicio con un único nivel todavía no validado con múltiples clientes.",
+      "short": "Landing de marca a medida, construida sobre la identidad que ya tenés. No es una plantilla.",
+      "summary": "Diseño y desarrollo de una página con carácter: animaciones propias, rendimiento cuidado y una experiencia tan trabajada como el resto de tu sistema de marca.",
+      "phases": [],
+      "includes": [
+        "Landing de una página con diseño a medida sobre la identidad de la marca",
+        "Hasta dos animaciones guiadas por el scroll",
+        "Optimización de imágenes y rendimiento",
+        "Diseño responsive",
+        "Formulario o llamado a la acción de contacto",
+        "Publicación (deploy) incluida"
+      ],
+      "notIncludes": [
+        "Dominio y hosting a nombre del cliente",
+        "Producción fotográfica",
+        "Actualizaciones posteriores a la entrega"
+      ],
+      "forWho": "Marcas con identidad ya definida (propia o desarrollada con CubixBrand) que necesitan presencia web con carácter.",
+      "process": [
+        { "t": "Contenido confirmado", "d": "Los textos aprobados, las fotos y los datos tienen que estar entregados: el plazo corre desde ahí." },
+        { "t": "Diseño y desarrollo", "d": "Se construye la página sobre tu sistema visual, con sus animaciones." },
+        { "t": "Revisión y ajustes", "d": "Revisión por rondas, igual que en el resto de los servicios." },
+        { "t": "Publicación", "d": "Puesta online y entrega de lo necesario para que la administres." }
+      ],
+      "pricing": "Consultar",
+      "cta": { "label": "Consultar por Cubix Web", "topic": "cubix-web" }
+    },
+    {
+      "id": "cubix-agentes",
+      "name": "Cubix Agentes",
+      "unit": "CubixIA",
+      "character": "IAko",
+      "color": "#804FBA",
+      "status": "a-confirmar",
+      "statusNote": "Servicio definido, pero su contratación no está habilitada en la web: se confirma la disponibilidad al consultar.",
+      "short": "Un agente conversacional entrenado con la voz real de tu marca, que atiende consultas y deriva a una persona cuando hace falta.",
+      "summary": "Pensado para negocios con consultas repetidas (precios, turnos, servicios, preguntas frecuentes) que hoy se responden a mano, una por una.",
+      "phases": [],
+      "includes": [
+        "Diseño conversacional entrenado con la voz de marca y preguntas frecuentes reales",
+        "Integración en un canal (WhatsApp o Instagram)",
+        "Derivación a una persona cuando el agente no puede resolver",
+        "Panel simple de edición, sin código",
+        "Dos semanas de ajuste posteriores al lanzamiento"
+      ],
+      "notIncludes": [
+        "Varios canales al mismo tiempo",
+        "Monitoreo y mejora continua más allá del ajuste inicial",
+        "Integración con CRM o agendas de terceros"
+      ],
+      "forWho": "Marcas y negocios con volumen de consultas repetidas y una guía de voz definida: el agente habla como la marca ya habla.",
+      "process": [
+        { "t": "Guía de voz", "d": "Requisito previo: la marca necesita tener su voz definida." },
+        { "t": "Diseño conversacional", "d": "Se arman los flujos con las preguntas reales y la voz de marca." },
+        { "t": "Integración y lanzamiento", "d": "Conexión en un canal y salida a producción." },
+        { "t": "Ajuste", "d": "Dos semanas de afinado con conversaciones reales." }
+      ],
+      "pricing": "Consultar",
+      "cta": { "label": "Consultar disponibilidad", "topic": "cubix-agentes" }
+    }
+  ]
+}

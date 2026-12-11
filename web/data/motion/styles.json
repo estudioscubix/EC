@@ -1,0 +1,304 @@
+{
+  "notice": "Estos estilos son lenguajes visuales propios con al menos un video real de ejemplo. No son plantillas certificadas del motor audiovisual: la integración con el motor está pendiente y cada video nuevo se arma a medida.",
+  "familias": {
+    "pixel-3d": {
+      "name": "Pixel 3D",
+      "blurb": "Objetos en 3D con volumen y sombra por escalones, acabado pixel (contorno oscuro y tramado), brillo suave y líneas de pantalla.",
+      "p1": "#101a35",
+      "p2": "#080A0F",
+      "pa": "#FFB547",
+      "palette": [
+        "#101A35",
+        "#FFB547",
+        "#8FD3FF"
+      ],
+      "tecnico": "Se dibuja con código (three.js, licencia MIT; letra con licencia OFL). Música y efectos propios. Cada video nuevo se arma a medida siguiendo la ficha: todavía no es una plantilla automática ni está integrado al kit comercial."
+    },
+    "3d-suave": {
+      "name": "3D Suave",
+      "blurb": "3D liso y limpio, sin pixelado: contorno fino, fondo de un color con esferas desenfocadas y carteles redondeados.",
+      "p1": "#0e4a52",
+      "p2": "#080A0F",
+      "pa": "#FF7A6B",
+      "palette": [
+        "#0E4A52",
+        "#FF7A6B",
+        "#27C4B8"
+      ],
+      "tecnico": "Se dibuja con código (three.js, licencia MIT; letra con licencia OFL). Música y efectos propios. Cada video nuevo se arma a medida: todavía no es una plantilla automática ni está integrado al kit comercial."
+    },
+    "pixel-hd": {
+      "name": "Pixel HD · Cómo funciona",
+      "blurb": "Pixel art de alta definición con tramado Bayer y contorno de 1 px. Un recorrido de cámara en tres niveles: el objeto, el corte y lo microscópico.",
+      "p1": "#16324a",
+      "p2": "#080A0F",
+      "pa": "#4FD1C5",
+      "palette": [
+        "#16324A",
+        "#4FD1C5",
+        "#F2E8D5"
+      ],
+      "tecnico": "Estilo firma de Cubix Motion, archivado tras la aprobación del cliente. No se modifica su base sin volver a verificar los videos de referencia. Costo de producción por video: sin créditos de servicios externos."
+    }
+  },
+  "estados": {
+    "aprobado-en-practica": {
+      "label": "Aprobado en práctica",
+      "desc": "Dirección aprobó el look con una prueba real. La integración técnica al motor sigue pendiente."
+    },
+    "nuevo-sin-revision": {
+      "label": "Nuevo · sin revisión",
+      "desc": "Producido hace poco; Dirección todavía no lo revisó."
+    },
+    "sin-veredicto": {
+      "label": "Sin veredicto",
+      "desc": "Hecho, a la espera de una decisión de Dirección."
+    },
+    "archivado-firma": {
+      "label": "Archivado · aprobado por cliente",
+      "desc": "Estilo firma de Cubix Motion. Aprobado por un cliente y archivado: no se toca la base sin re-verificar."
+    },
+    "no-usar-en-nuevos": {
+      "label": "Solo referencia",
+      "desc": "No se usa en videos nuevos por decisión de Dirección."
+    },
+    "catalogado-sin-ficha": {
+      "label": "Catálogo · sin ficha",
+      "desc": "Existe un video de ejemplo; todavía no tiene ficha de estilo propia."
+    }
+  },
+  "usos": {
+    "curiosidades": "Curiosidades",
+    "historia": "Historia de objetos",
+    "hogar": "Hogar y cotidiano",
+    "explicador": "Explicar cómo funciona",
+    "salud-estetica": "Salud y estética",
+    "productos": "Productos",
+    "tecnologia": "Tecnología"
+  },
+  "fichas": [
+    {
+      "id": "p3d-viaje-en-el-tiempo",
+      "familia": "pixel-3d",
+      "formato": "Viaje en el tiempo",
+      "estado": "aprobado-en-practica",
+      "paraQue": "Curiosidades e historia de objetos.",
+      "comoSeVe": [
+        "De hoy al pasado y de vuelta, con cambios de toma; el objeto se arma y se desarma.",
+        "Carteles azul noche con letra pixel y subrayado ámbar. Poco texto."
+      ],
+      "comoSeMueve": "La cámara nunca se queda quieta. Cada acción tiene su efecto propio, sobre una base a 120 pulsos por minuto. Sin voz.",
+      "ejemplo": {
+        "titulo": "¿Por qué el teclado no es ABC?",
+        "duracion": 33
+      },
+      "usos": [
+        "curiosidades",
+        "historia"
+      ],
+      "videos": [
+        "cm-14",
+        "cm-17"
+      ]
+    },
+    {
+      "id": "p3d-por-dentro",
+      "familia": "pixel-3d",
+      "formato": "Por dentro",
+      "estado": "nuevo-sin-revision",
+      "paraQue": "Explicar aparatos y mecanismos: se abre el objeto y se sigue lo que pasa adentro.",
+      "comoSeVe": [
+        "Se abre el aparato y se sigue lo que pasa adentro, paso a paso."
+      ],
+      "comoSeMueve": "Cámara en movimiento permanente, efectos propios por acción, sin voz.",
+      "ejemplo": {
+        "titulo": "¿Cómo calienta el microondas?",
+        "duracion": 38
+      },
+      "usos": [
+        "hogar",
+        "explicador"
+      ],
+      "videos": [
+        "cm-18",
+        "cm-20",
+        "cm-22"
+      ]
+    },
+    {
+      "id": "p3d-historia-paso-a-paso",
+      "familia": "pixel-3d",
+      "formato": "Historia y paso a paso",
+      "estado": "nuevo-sin-revision",
+      "paraQue": "Ir de la pregunta al origen y de ahí al mecanismo.",
+      "comoSeVe": [
+        "Un escenario distinto en cada paso."
+      ],
+      "comoSeMueve": "Cámara en movimiento permanente, efectos propios por acción, sin voz.",
+      "ejemplo": {
+        "titulo": "¿Por qué escribe un lápiz?",
+        "duracion": 38
+      },
+      "usos": [
+        "historia",
+        "explicador"
+      ],
+      "videos": [
+        "cm-19"
+      ]
+    },
+    {
+      "id": "p3d-recorrido",
+      "familia": "pixel-3d",
+      "formato": "Recorrido",
+      "estado": "catalogado-sin-ficha",
+      "paraQue": "Seguir el camino de algo de un punto a otro.",
+      "comoSeVe": [],
+      "comoSeMueve": "",
+      "ejemplo": {
+        "titulo": "¿Por dónde viaja tu mensaje?",
+        "duracion": 36
+      },
+      "usos": [
+        "explicador"
+      ],
+      "videos": [
+        "cm-21"
+      ]
+    },
+    {
+      "id": "p3d-experimento",
+      "familia": "pixel-3d",
+      "formato": "Experimento",
+      "estado": "catalogado-sin-ficha",
+      "paraQue": "Mostrar un fenómeno armando un experimento.",
+      "comoSeVe": [],
+      "comoSeMueve": "",
+      "ejemplo": {
+        "titulo": "¿Por qué limpia el jabón?",
+        "duracion": 37
+      },
+      "usos": [
+        "hogar",
+        "explicador"
+      ],
+      "videos": [
+        "cm-23"
+      ]
+    },
+    {
+      "id": "p3d-juego",
+      "familia": "pixel-3d",
+      "formato": "Juego",
+      "estado": "catalogado-sin-ficha",
+      "paraQue": "Explicar un concepto como si fuera un juego.",
+      "comoSeVe": [],
+      "comoSeMueve": "",
+      "ejemplo": {
+        "titulo": "¿Cómo escribe una IA?",
+        "duracion": 37
+      },
+      "usos": [
+        "explicador",
+        "tecnologia"
+      ],
+      "videos": [
+        "cm-24"
+      ]
+    },
+    {
+      "id": "p3d-zoom-infinito",
+      "familia": "pixel-3d",
+      "formato": "Zoom infinito",
+      "estado": "no-usar-en-nuevos",
+      "paraQue": "Descubrir lo que hay adentro de algo, con un solo plano que se mete cada vez más adentro y vuelve a empezar.",
+      "comoSeVe": [
+        "Un único plano sin cortes; el último nivel contiene al primero y el video queda en bucle."
+      ],
+      "comoSeMueve": "Dirección decidió no usar este formato en videos nuevos: los recursos se repiten. Queda como referencia.",
+      "ejemplo": {
+        "titulo": "¿Qué flota en la luz?",
+        "duracion": 32
+      },
+      "usos": [
+        "curiosidades"
+      ],
+      "videos": [
+        "cm-16"
+      ]
+    },
+    {
+      "id": "suave-corte-en-capas",
+      "familia": "3d-suave",
+      "formato": "Corte en capas",
+      "estado": "sin-veredicto",
+      "paraQue": "Salud, estética, productos y temas donde importa que se vea claro y serio.",
+      "comoSeVe": [
+        "Una maqueta abierta a la que le van pasando cosas: cómo es, qué la daña y qué la cuida.",
+        "Carteles redondeados con letra Montserrat. Poco texto."
+      ],
+      "comoSeMueve": "Muchas tomas cortas, siempre en movimiento, con un destello al cambiar de tema. Música cálida y efectos propios. Sin voz.",
+      "ejemplo": {
+        "titulo": "¿Por qué la piel pierde firmeza?",
+        "duracion": 47
+      },
+      "usos": [
+        "salud-estetica",
+        "productos"
+      ],
+      "videos": [
+        "cm-15"
+      ],
+      "cautela": "En temas de salud: sin promesas ni antes y después, con «Imágenes ilustrativas» en el texto de la publicación y revisión de un profesional.",
+      "pideRubro": true
+    },
+    {
+      "id": "hd-explicador-3-mundos",
+      "familia": "pixel-hd",
+      "formato": "Explicador de 3 mundos",
+      "estado": "archivado-firma",
+      "paraQue": "Explicar cómo funciona un objeto, un producto o un proceso, con una sola idea por video.",
+      "comoSeVe": [
+        "El objeto → el corte (rayos X) → lo microscópico → vuelta al objeto.",
+        "Contador y capítulos numerados en pantalla; rótulos con línea guía; transiciones con barrido y glitch."
+      ],
+      "comoSeMueve": "Música chiptune por secciones y efectos propios; sin voz. Video vertical de unos 33 s.",
+      "ejemplo": {
+        "titulo": "¿Por qué limpia el jabón? (versión digerible)",
+        "duracion": null
+      },
+      "usos": [
+        "explicador",
+        "hogar"
+      ],
+      "videos": [
+        "cm-10",
+        "cm-12"
+      ],
+      "cautela": "Para público general: una sola idea, palabras de todos los días, títulos de 1 a 3 palabras. Contenido de medicina estética: ilustraciones propias, sin promesas ni resultados."
+    },
+    {
+      "id": "hd-zoom-infinito",
+      "familia": "pixel-hd",
+      "formato": "Zoom infinito (Pixel HD)",
+      "estado": "no-usar-en-nuevos",
+      "paraQue": "Curiosidades y misterio, en un único plano que entra al centro nivel tras nivel.",
+      "comoSeVe": [
+        "Un plano sin cortes; el texto vive dentro del mundo y vuela solo al seguir el zoom.",
+        "Loop perfecto: el último nivel contiene al primero."
+      ],
+      "comoSeMueve": "Música que sube una octava por nivel. Formato archivado como referencia.",
+      "ejemplo": {
+        "titulo": "¿Qué flota en la luz?",
+        "duracion": null
+      },
+      "usos": [
+        "curiosidades"
+      ],
+      "videos": [
+        "cm-11",
+        "cm-13"
+      ]
+    }
+  ]
+}

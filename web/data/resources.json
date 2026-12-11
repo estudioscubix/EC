@@ -1,0 +1,30 @@
+{
+  "intro": "Material gratuito del estudio, organizado por colecciones. Motion es la primera; las demás se abren cuando haya contenido real.",
+  "categories": [
+    { "id": "motion", "name": "Motion", "status": "disponible", "color": "#804FBA", "desc": "Estilos visuales, guías y plantillas para producir contenido audiovisual con Cubix Motion." },
+    { "id": "diseno", "name": "Diseño", "status": "en-preparacion", "color": "#FFC300", "desc": "Plantillas y guías de diseño. Todavía no hay recursos publicados." },
+    { "id": "ia", "name": "Inteligencia artificial", "status": "en-preparacion", "color": "#00D1FF", "desc": "Prompts y guías de IA aplicada. Todavía no hay recursos publicados." }
+  ],
+  "items": [
+    {
+      "id": "biblioteca-de-estilos",
+      "category": "motion",
+      "kind": "Guía y prompts",
+      "title": "Biblioteca de estilos de Cubix Motion",
+      "status": "disponible",
+      "solves": "Elegir un estilo y pedirlo con una frase lista para completar («Hacé un video en estilo ___ sobre ___»).",
+      "format": "Web interactiva",
+      "action": { "label": "Abrir la biblioteca", "href": "#/motion/estilos" }
+    },
+    {
+      "id": "portada-reel",
+      "category": "motion",
+      "kind": "Plantilla",
+      "title": "Plantilla de portada para Reels",
+      "status": "en-preparacion",
+      "solves": "Armar portadas coherentes con la grilla del perfil. Es el primer candidato de la colección; aún no está publicada.",
+      "format": "Plantilla editable",
+      "action": null
+    }
+  ]
+}
