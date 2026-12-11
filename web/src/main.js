@@ -23,7 +23,7 @@ const routes = [
 ];
 const notFound = lazy(() => import('./pages/notfound.js'));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-let io; let site; let first = true;
+let io; let site; let first = true; let cleanup = null;
 
 function reveal(root) {
   io?.disconnect();
@@ -45,11 +45,12 @@ async function render() {
     console.error(err);
     res = { title: 'Error · Estudios Cubix', view: (await import('./lib/html.js')).html`<section class="section"><div class="wrap"><h1>No pudimos cargar esta página</h1><p class="lead">Probá recargar. Si sigue pasando, avisanos desde Contacto.</p><a class="btn btn-ghost" href="#/">Volver al inicio</a></div></section>` };
   }
+  cleanup?.(); cleanup = null;
   mount(main, res.view);
   document.title = res.title;
   mount($('#site-header'), renderHeader(site, path));
   bindHeader($('#site-header'));
-  res.mount?.(main);
+  cleanup = res.mount?.(main) ?? null;
   reveal(main);
   if (!first) { window.scrollTo(0, 0); main.focus({ preventScroll: true }); }
   first = false;

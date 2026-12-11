@@ -30,6 +30,8 @@ for (const [vn, vp] of Object.entries(viewports)) {
     await page.goto(`${BASE}#${r}`); await page.waitForSelector('main h1', { timeout: 8000 }).catch(() => {});
     await page.evaluate(async () => { document.documentElement.style.scrollBehavior = 'auto'; for (const e of document.querySelectorAll('.reveal, img[loading=lazy]')) { e.scrollIntoView({ block: 'center' }); await new Promise((r) => setTimeout(r, 60)); } scrollTo(0, 0); });
     await page.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 5000 }).catch(() => {});
+    await page.waitForTimeout(500);
+    await page.evaluate(async () => { for (const e of document.querySelectorAll('.reveal')) { e.scrollIntoView({ block: 'center' }); await new Promise((r) => setTimeout(r, 80)); } scrollTo(0, 0); });
     await page.waitForTimeout(900);
     const info = await page.evaluate(() => ({
       h1: document.querySelectorAll('main h1').length, over: document.documentElement.scrollWidth - innerWidth,
@@ -88,7 +90,20 @@ for (const [vn, vp] of Object.entries(viewports)) {
   await m.close();
   // movimiento reducido
   const r = await browser.newContext({ reducedMotion: 'reduce' }); const rp = await r.newPage(); await rp.goto(BASE);
-  await rp.waitForSelector('.pillar'); ok((await rp.$$eval('.reveal', (e) => e.filter((x) => getComputedStyle(x).opacity < 1).length)) === 0, 'reduced-motion: todo visible'); await r.close();
+  await rp.waitForSelector('.station');
+  ok(await rp.$eval('#journey', (j) => j.classList.contains('flat')), 'reduced-motion: home en modo lista');
+  ok((await rp.$$eval('.station', (e) => e.filter((x) => x.getBoundingClientRect().width < 10).length)) === 0, 'reduced-motion: todas las estaciones visibles'); await r.close();
+  // recorrido con cámara (home)
+  const jc = await browser.newContext({ viewport: viewports.desktop }); const jp = await jc.newPage(); await jp.goto(BASE); await jp.waitForSelector('#journey .station');
+  ok((await jp.$$('#journey .station')).length === 8, 'recorrido: 8 estaciones');
+  ok((await jp.$$('main h1')).length === 1, 'recorrido: un solo h1');
+  const t0 = await jp.$eval('.world', (w) => w.style.transform);
+  await jp.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; scrollTo(0, innerHeight * 2.7); }); await jp.waitForTimeout(900);
+  const t1 = await jp.$eval('.world', (w) => w.style.transform);
+  ok(t0 !== t1, 'recorrido: el scroll mueve la cámara');
+  await jp.click('[data-flat-toggle]'); await jp.waitForTimeout(300);
+  ok(await jp.$eval('#journey', (j) => j.classList.contains('flat')), 'recorrido: "Ver como lista" funciona');
+  await jc.close();
 }
 // cabeceras y secretos
 if (BASE.startsWith('file:')) { await browser.close(); console.log(`\n[bundle] ${checks} comprobaciones, ${fails.length} fallas`); process.exit(fails.length ? 1 : 0); }

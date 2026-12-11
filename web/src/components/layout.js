@@ -12,7 +12,7 @@ export function renderHeader(site, path) {
     return html`<div class="nav-item"><a class="nav-link" href="${n.href}" ${raw(cur)}>${n.label}</a></div>`;
   });
   return html`<div class="wrap nav-bar">
-    <a class="brand" href="#/" aria-label="Estudios Cubix, ir al inicio"><img src="assets/brand/isotipo-ec-blanco.png" alt="" width="26" height="30"><span>Estudios Cubix</span></a>
+    <a class="brand" href="#/" aria-label="Estudios Cubix, ir al inicio"><img src="assets/brand/isotipo-ec-negro.png" alt="" width="26" height="30"><span>Estudios Cubix</span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú"><span></span></button>
     <nav class="nav" id="site-nav" aria-label="Principal">${items}<a class="btn btn-primary btn-sm nav-cta" href="#/contacto">Hablemos</a></nav></div>`;
 }
@@ -29,7 +29,7 @@ export function bindHeader(root) {
 export function renderFooter(site) {
   const col = (title, links) => html`<div><h4>${title}</h4><ul>${links.map(([l, h]) => html`<li><a href="${h}">${l}</a></li>`)}</ul></div>`;
   return html`<div class="wrap"><div class="foot-grid">
-    <div class="foot-brand"><img src="assets/brand/logotipo-estudios-cubix-blanco.png" alt="Estudios Cubix" width="180" height="35"><p class="muted small foot-note">${site.tagline}. Estrategia, diseño, tecnología e inteligencia artificial en un mismo sistema.</p></div>
+    <div class="foot-brand"><img src="assets/brand/logotipo-estudios-cubix-negro.png" alt="Estudios Cubix" width="180" height="35"><p class="muted small foot-note">${site.tagline}. Estrategia, diseño, tecnología e inteligencia artificial en un mismo sistema.</p></div>
     ${col('Servicios', [['CubixBrand', '#/servicios/cubixbrand'], ['Cubix Web', '#/servicios/cubix-web'], ['Cubix Agentes', '#/servicios/cubix-agentes']])}
     ${col('Explorar', [['Cubix Motion', '#/motion'], ['Semáforo Cubix', '#/productos/semaforo-cubix'], ['Recursos', '#/recursos'], ['Proyectos', '#/proyectos'], ['CubixCLUB', '#/club']])}
     ${col('Estudio', [['Contacto', '#/contacto'], ['Estado del ecosistema', '#/productos']])}

@@ -44,7 +44,7 @@
 .btn:hover { transform: translateY(-2px); }
 .btn-primary { background: var(--ec-rojo); color: #fff; }
 .btn-primary:hover { background: #d8402f; }
-.btn-ghost { border-color: #2c303b; color: var(--ec-blanco); background: transparent; }
+.btn-ghost { border-color: #d3d0ca; color: var(--ec-blanco); background: transparent; }
 .btn-ghost:hover { border-color: var(--ec-blanco); }
 .btn-light { background: var(--ec-blanco); color: var(--ec-negro); }
 .btn[disabled], .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; transform: none; pointer-events: none; }
@@ -55,10 +55,10 @@
 /* ===== Chips / estados ===== */
 .chip { display: inline-flex; align-items: center; gap: .45rem; font-size: .76rem; font-weight: 600; letter-spacing: .04em; padding: .28rem .7rem; border-radius: 999px; border: 1px solid var(--ec-linea); color: var(--ec-texto-sec); background: transparent; white-space: nowrap; }
 .chip::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: var(--dot, var(--ec-gris)); }
-.chip[data-status="disponible"] { --dot: var(--st-ok); color: #bfe9d8; }
-.chip[data-status="en-desarrollo"] { --dot: var(--st-dev); color: #f0d9a6; }
-.chip[data-status="mvp-privado"] { --dot: var(--st-private); color: #d1c9f5; }
-.chip[data-status="en-preparacion"] { --dot: var(--st-prep); color: #c3dbf4; }
+.chip[data-status="disponible"] { --dot: var(--st-ok); color: #1f7a58; }
+.chip[data-status="en-desarrollo"] { --dot: var(--st-dev); color: #8a6112; }
+.chip[data-status="mvp-privado"] { --dot: var(--st-private); color: #5a47b8; }
+.chip[data-status="en-preparacion"] { --dot: var(--st-prep); color: #2c6aa8; }
 .chip[data-status="a-confirmar"], .chip[data-status="pendiente"], .chip[data-status="en-pausa"] { --dot: var(--st-hold); }
 .chip-plain::before { display: none; }
 .tag { font-size: .78rem; color: var(--ec-texto-sec); border: 1px solid var(--ec-linea); padding: .2rem .6rem; border-radius: 6px; }
@@ -108,21 +108,21 @@ input, select, textarea { font: inherit; color: var(--ec-blanco); }
 input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--ec-blanco); outline-offset: 2px; }
 .filters { display: flex; flex-wrap: wrap; gap: .5rem; }
 .filter { font: inherit; font-size: .9rem; color: var(--ec-texto-sec); background: transparent; border: 1px solid var(--ec-linea); border-radius: 999px; padding: .5rem 1rem; cursor: pointer; min-height: 40px; transition: color .2s, border-color .2s, background .2s; }
-.filter:hover { color: var(--ec-blanco); border-color: #3a3f4c; }
+.filter:hover { color: var(--ec-blanco); border-color: #b9b6af; }
 .filter[aria-pressed="true"] { background: var(--ec-blanco); color: var(--ec-negro); border-color: var(--ec-blanco); font-weight: 600; }
 .filter-group { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
 .filter-group > .label { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ec-gris); font-family: var(--font-display); font-weight: 700; margin-right: .25rem; }
 .result-count { font-size: .9rem; color: var(--ec-texto-sec); margin: 0 0 1rem; }
-.empty { border: 1px dashed #2c303b; border-radius: var(--radius); padding: 2.5rem 1.5rem; text-align: center; color: var(--ec-texto-sec); }
+.empty { border: 1px dashed #d3d0ca; border-radius: var(--radius); padding: 2.5rem 1.5rem; text-align: center; color: var(--ec-texto-sec); }
 .empty strong { display: block; color: var(--ec-blanco); font-family: var(--font-display); font-size: 1.2rem; margin-bottom: .4rem; }
 
 /* ===== Póster tipográfico (sin fotograma disponible) ===== */
-.poster { position: relative; aspect-ratio: 9 / 12; display: flex; flex-direction: column; justify-content: space-between; padding: 1.1rem; border-radius: 10px; overflow: hidden; background: linear-gradient(160deg, var(--p1, #12151d), var(--p2, #080A0F)); border: 1px solid var(--ec-linea); isolation: isolate; }
-.poster::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--ec-linea) 1px, transparent 1px), linear-gradient(90deg, var(--ec-linea) 1px, transparent 1px); background-size: 22px 22px; opacity: .35; z-index: -1; }
+.poster { position: relative; aspect-ratio: 9 / 12; display: flex; flex-direction: column; justify-content: space-between; padding: 1.1rem; border-radius: 10px; overflow: hidden; background: linear-gradient(160deg, var(--p1, #12151d), var(--p2, #080A0F)); border: 1px solid var(--ec-linea); isolation: isolate; color: #F5F4F1; }
+.poster::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.09) 1px, transparent 1px); background-size: 22px 22px; z-index: -1; }
 .poster .p-fam { font-family: var(--font-display); font-weight: 700; font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--pa, var(--ec-blanco)); }
 .poster .p-title { overflow-wrap: anywhere; hyphens: auto; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.05; letter-spacing: -.02em; }
-.poster .p-meta { font-size: .78rem; color: var(--ec-texto-sec); display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
-.poster .p-play { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--pa, var(--ec-blanco)); color: var(--ec-negro); display: grid; place-items: center; transition: transform .25s var(--ease); }
+.poster .p-meta { color: rgba(255,255,255,.7); font-size: .78rem; color: var(--ec-texto-sec); display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+.poster .p-play { width: 2.6rem; height: 2.6rem; border-radius: 50%; background: var(--pa, #fff); color: #101114; display: grid; place-items: center; transition: transform .25s var(--ease); }
 .poster .p-play::before { content: ""; border-left: .7rem solid currentColor; border-top: .45rem solid transparent; border-bottom: .45rem solid transparent; margin-left: .2rem; }
 button.poster-btn { all: unset; display: block; cursor: pointer; width: 100%; border-radius: 10px; }
 button.poster-btn:hover .p-play { transform: scale(1.12); }

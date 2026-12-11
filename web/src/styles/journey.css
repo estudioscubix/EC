@@ -1,0 +1,100 @@
+/* ===== Recorrido por la mesa (home) ===== */
+.btn-ink { background: #17151B; color: #fff; }
+.btn-ink:hover { background: #000; }
+.btn-soft { background: rgba(255,255,255,.7); color: #17151B; border-color: rgba(23,21,27,.18); }
+.btn-soft:hover { background: #fff; border-color: #17151B; }
+
+.journey { position: relative; }
+.stage { position: sticky; top: var(--header-h); height: calc(100vh - var(--header-h)); height: calc(100svh - var(--header-h)); overflow: clip; background: #fff; }
+.world { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; will-change: transform; }
+.world::before { content: ""; position: absolute; left: -7000px; top: -7000px; width: 14000px; height: 14000px; background-image: radial-gradient(#d9d6d0 1.3px, transparent 1.6px); background-size: 38px 38px; }
+.thread { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: visible; pointer-events: none; }
+.thread path { fill: none; stroke-linecap: round; }
+.thread-base { stroke: #d9d6d0; stroke-width: 3; stroke-dasharray: 2 12; }
+.thread-path { stroke: var(--ec-rojo); stroke-width: 4; }
+
+.station { position: absolute; width: 520px; font-size: 20px; line-height: 1.5; }
+.station.hero { width: 720px; }
+.station.wide { width: 780px; }
+.station.end { width: 760px; }
+.station.hero h1 { font-size: 112px; line-height: .94; letter-spacing: -.05em; max-width: none; margin: 0 0 .25em; font-weight: 800; hyphens: none; }
+.station.hero h1 em { font-style: normal; color: var(--ec-rojo); }
+.station .eyebrow { font-size: 15px; margin-bottom: 18px; }
+.hero-sub { font-size: 24px; line-height: 1.45; color: var(--ec-texto-sec); max-width: 36ch; margin: 0 0 24px; }
+.station.end .hero-sub { max-width: 40ch; }
+.station.end a:not(.btn) { color: var(--ec-blanco); text-decoration: underline; text-underline-offset: 4px; }
+.big { font-size: 150px; line-height: .9; letter-spacing: -.06em; font-weight: 800; margin: 0 0 24px; }
+.hint { font-size: 17px; color: var(--ec-gris); margin-top: 30px; transition: opacity .5s; }
+.hint.gone { opacity: 0; }
+
+.sc { position: relative; z-index: 1; border-radius: 30px; padding: 40px 40px 38px; background: var(--ec-negro-2); box-shadow: 0 40px 70px -40px rgba(23,21,27,.35), 0 2px 0 rgba(23,21,27,.05), inset 0 0 0 1.5px rgba(23,21,27,.06); display: grid; gap: 14px; justify-items: start; }
+.sc[data-p="bixie"] { background: var(--p-bixie); }
+.sc[data-p="cloudy"] { background: var(--p-cloudy); }
+.sc[data-p="iako"] { background: var(--p-iako); }
+.sc[data-p="ula"] { background: var(--p-ula); }
+.sc[data-p="cubix"] { background: var(--p-cubix); }
+.sc.plain { background: #fff; }
+.sc .unit { margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(23,21,27,.7); display: flex; align-items: center; gap: 10px; }
+.sc h2 { font-size: 58px; line-height: .98; letter-spacing: -.045em; margin: 0; font-weight: 800; }
+.sc-text { margin: 0; font-size: 21px; line-height: 1.45; color: #2c2a32; }
+.sc-meta { margin: 0; }
+.sc .btn, .station .btn { font-size: 17px; min-height: 48px; padding: .8rem 1.5rem; }
+.tape { position: absolute; top: -14px; left: 50%; width: 110px; height: 30px; margin-left: -55px; background: rgba(255,255,255,.65); border: 1px solid rgba(23,21,27,.08); transform: rotate(-3deg); backdrop-filter: blur(2px); }
+.strip { margin: 6px 0; width: 100%; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: inset 0 0 0 1.5px rgba(23,21,27,.08); }
+.strip img { width: 100%; height: auto; display: block; }
+.station .chip { background: rgba(255,255,255,.75); border-color: rgba(23,21,27,.12); }
+.station.is-active .sc { box-shadow: 0 50px 80px -40px rgba(23,21,27,.45), 0 2px 0 rgba(23,21,27,.05), inset 0 0 0 1.5px rgba(23,21,27,.06); }
+
+/* personajes que se asoman por detrás de las tarjetas */
+.peek { position: absolute; z-index: 0; width: 600px; pointer-events: none; mix-blend-mode: multiply; transform: translate(var(--ox, 0), var(--oy, 0)) rotate(var(--rot, 0deg)); }
+.peek img { display: block; width: 100%; height: auto; transform-origin: 50% 80%; animation: sway 7s ease-in-out infinite alternate; }
+.p-bixie { left: -120px; top: -215px; --rot: -6deg; }
+.p-cloudy { left: 330px; top: -90px; --rot: 5deg; }
+.p-cloudy img { animation-delay: -2s; }
+.p-iako { left: 160px; top: 255px; --rot: 8deg; }
+.p-iako img { animation-delay: -4s; }
+.p-cubix { right: -240px; top: -250px; --rot: 14deg; }
+.p-ula { left: 190px; top: -235px; --rot: 6deg; }
+.p-ula img { animation-delay: -1s; }
+@keyframes sway { from { transform: rotate(-1.6deg) translateY(0); } to { transform: rotate(1.8deg) translateY(6px); } }
+
+/* visitantes: entran por el borde de la pantalla y se retiran */
+.visitor { position: absolute; z-index: 2; width: min(74vmin, 640px); pointer-events: none; mix-blend-mode: multiply; transform: translate(calc((1 - var(--v, 0)) * var(--dx, 0px)), calc((1 - var(--v, 0)) * var(--dy, 0px))) rotate(var(--rot, 0deg)); }
+.visitor img { display: block; width: 100%; height: auto; animation: sway 6s ease-in-out infinite alternate; }
+.v-ec { left: -30vmin; bottom: -34vmin; --rot: 24deg; --dx: -30vmin; --dy: 30vmin; }
+.v-iako { left: -44vmin; top: 4vh; --rot: 22deg; --dx: -34vmin; --dy: 0px; }
+.v-ula { right: 12vmin; bottom: -52vmin; --rot: -10deg; --dx: 0px; --dy: 36vmin; }
+.v-bixie { right: -34vmin; top: -30vmin; --rot: -30deg; --dx: 30vmin; --dy: -24vmin; }
+.v-cloudy { left: 6vmin; top: -50vmin; --rot: 160deg; --dx: 0px; --dy: -34vmin; }
+.v-cubix { right: -40vmin; bottom: -34vmin; --rot: -28deg; --dx: 34vmin; --dy: 26vmin; }
+.shade { position: absolute; z-index: 0; width: 70vmin; height: 46vmin; border-radius: 50%; background: radial-gradient(closest-side, rgba(23,21,27,.06), transparent); filter: blur(24px); pointer-events: none; }
+.shade-1 { left: 62%; top: 55%; }
+.shade-2 { left: 4%; top: 12%; width: 56vmin; height: 40vmin; background: radial-gradient(closest-side, rgba(23,21,27,.04), transparent); }
+
+.rail { position: absolute; z-index: 5; right: 14px; top: 50%; transform: translateY(-50%); display: grid; gap: 4px; }
+.rail button { width: 26px; height: 26px; border: 0; background: none; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.rail button::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #c9c6bf; transition: transform .2s, background .2s; }
+.rail button:hover::before { background: #17151B; }
+.rail button[aria-current="true"]::before { background: var(--ec-rojo); transform: scale(1.5); }
+.flat-toggle { position: absolute; z-index: 5; left: 16px; bottom: 16px; font: inherit; font-size: .85rem; font-weight: 600; background: #fff; color: #17151B; border: 1px solid #d3d0ca; border-radius: 999px; padding: .5rem 1rem; cursor: pointer; min-height: 40px; }
+.flat-toggle:hover { border-color: #17151B; }
+
+/* versión en lista: reducir movimiento o botón "Ver como lista" */
+.journey.flat .stage { position: static; height: auto; overflow: visible; }
+.journey.flat .world { position: static; width: auto; height: auto; transform: none !important; display: grid; gap: 4.5rem; padding: 3rem var(--pad) 5rem; overflow-x: clip; }
+.journey.flat .world::before, .journey.flat .thread, .journey.flat .visitor, .journey.flat .shade, .journey.flat .rail, .journey.flat .scroll-hint { display: none; }
+.journey.flat .station { position: relative; left: auto; top: auto; transform: none !important; width: min(100%, 680px); margin-inline: auto; font-size: 1.0625rem; }
+.journey.flat .station.hero h1 { font-size: clamp(2.6rem, 11vw, 5.5rem); }
+.journey.flat .big { font-size: clamp(3.4rem, 16vw, 8rem); }
+.journey.flat .sc h2 { font-size: clamp(2rem, 8vw, 3.2rem); }
+.journey.flat .sc-text { font-size: 1.1rem; }
+.journey.flat .hero-sub { font-size: 1.2rem; }
+.journey.flat .peek { transform: rotate(var(--rot, 0deg)); width: min(70vw, 420px); }
+.journey.flat .flat-toggle { position: fixed; }
+@media (prefers-reduced-motion: reduce) { .peek img, .visitor img { animation: none; } }
+
+@media (max-width: 700px) {
+  .rail { display: none; }
+  .station.hero { width: 700px; }
+  .station.hero h1 { font-size: 104px; }
+}
