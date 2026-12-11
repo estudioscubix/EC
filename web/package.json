@@ -2,12 +2,18 @@
   "name": "ec-web",
   "version": "0.4.0",
   "private": true,
-  "description": "Estudios Cubix · Web (ecosistema creativo y tecnológico). Sitio estático sin dependencias.",
+  "description": "Estudios Cubix \u00b7 Web (ecosistema creativo y tecnol\u00f3gico). Sitio est\u00e1tico sin dependencias.",
   "type": "module",
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "test": "node tests/run.mjs"
+    "test": "node tests/run.mjs",
+    "bundle": "node scripts/bundle.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
 }

@@ -23,7 +23,10 @@ export function safeHref(u) {
 }
 /** Inserta HTML ya escapado y aplica variables CSS declaradas con data-* (compatible con CSP sin 'unsafe-inline'). */
 export function mount(root, safe) {
-  root.innerHTML = safe instanceof Safe ? safe.s : esc(safe);
+  let out = safe instanceof Safe ? safe.s : esc(safe);
+  const A = globalThis.__EC_ASSETS__; // build de un solo archivo: imágenes embebidas
+  if (A) out = out.replace(/src="(assets\/[^"]+)"/g, (m, p) => (A[p] ? `src="${A[p]}"` : m));
+  root.innerHTML = out;
   applyVars(root);
 }
 export function applyVars(root) {

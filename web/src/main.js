@@ -3,25 +3,25 @@ import { mount, $, $$ } from './lib/html.js';
 import { parseHash, matchRoute } from './lib/router.js';
 import { renderHeader, bindHeader, renderFooter } from './components/layout.js';
 
-const lazy = (path, fn = 'default') => async (ctx) => { const m = await import(path); return m[fn](ctx); };
+const lazy = (loader, fn = 'default') => async (ctx) => (await loader())[fn](ctx);
 const routes = [
-  { path: '/', page: lazy('./pages/home.js') },
-  { path: '/servicios', page: lazy('./pages/services.js', 'list') },
-  { path: '/servicios/:id', page: lazy('./pages/services.js', 'detail') },
-  { path: '/productos', page: lazy('./pages/products.js', 'list') },
-  { path: '/productos/:id', page: lazy('./pages/products.js', 'detail') },
-  { path: '/recursos', page: lazy('./pages/resources.js', 'index') },
-  { path: '/recursos/:cat', page: lazy('./pages/resources.js', 'category') },
-  { path: '/proyectos', page: lazy('./pages/projects.js') },
-  { path: '/club', page: lazy('./pages/club.js', 'index') },
-  { path: '/club/:id', page: lazy('./pages/club.js', 'detail') },
-  { path: '/contacto', page: lazy('./pages/contact.js') },
-  { path: '/motion', page: lazy('./pages/motion.js', 'hub') },
-  { path: '/motion/estilos', page: lazy('./pages/motion.js', 'library') },
-  { path: '/motion/estilos/:id', page: lazy('./pages/motion.js', 'styleDetail') },
-  { path: '/motion/crear', page: lazy('./pages/studio.js') },
+  { path: '/', page: lazy(() => import('./pages/home.js')) },
+  { path: '/servicios', page: lazy(() => import('./pages/services.js'), 'list') },
+  { path: '/servicios/:id', page: lazy(() => import('./pages/services.js'), 'detail') },
+  { path: '/productos', page: lazy(() => import('./pages/products.js'), 'list') },
+  { path: '/productos/:id', page: lazy(() => import('./pages/products.js'), 'detail') },
+  { path: '/recursos', page: lazy(() => import('./pages/resources.js'), 'index') },
+  { path: '/recursos/:cat', page: lazy(() => import('./pages/resources.js'), 'category') },
+  { path: '/proyectos', page: lazy(() => import('./pages/projects.js')) },
+  { path: '/club', page: lazy(() => import('./pages/club.js'), 'index') },
+  { path: '/club/:id', page: lazy(() => import('./pages/club.js'), 'detail') },
+  { path: '/contacto', page: lazy(() => import('./pages/contact.js')) },
+  { path: '/motion', page: lazy(() => import('./pages/motion.js'), 'hub') },
+  { path: '/motion/estilos', page: lazy(() => import('./pages/motion.js'), 'library') },
+  { path: '/motion/estilos/:id', page: lazy(() => import('./pages/motion.js'), 'styleDetail') },
+  { path: '/motion/crear', page: lazy(() => import('./pages/studio.js')) },
 ];
-const notFound = lazy('./pages/notfound.js');
+const notFound = lazy(() => import('./pages/notfound.js'));
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 let io; let site; let first = true;
 

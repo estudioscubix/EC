@@ -91,6 +91,7 @@ for (const [vn, vp] of Object.entries(viewports)) {
   await rp.waitForSelector('.pillar'); ok((await rp.$$eval('.reveal', (e) => e.filter((x) => getComputedStyle(x).opacity < 1).length)) === 0, 'reduced-motion: todo visible'); await r.close();
 }
 // cabeceras y secretos
+if (BASE.startsWith('file:')) { await browser.close(); console.log(`\n[bundle] ${checks} comprobaciones, ${fails.length} fallas`); process.exit(fails.length ? 1 : 0); }
 const res = await fetch(BASE); const csp = res.headers.get('content-security-policy') || '';
 ok(csp.includes("script-src 'self'") && !csp.includes('unsafe-inline'), 'CSP estricta'); ok(res.headers.get('x-content-type-options') === 'nosniff', 'nosniff');
 ok((await fetch(`${BASE}server.mjs`)).status === 404 && (await fetch(`${BASE}../package.json`)).status !== 200, 'no expone archivos del servidor');
