@@ -128,7 +128,8 @@
 .ex-posters .poster { aspect-ratio: 9 / 13; box-shadow: 0 24px 40px -26px rgba(23,21,27,.55); }
 .ex-posters .p-title { font-size: 17px; }
 .ex-cap { grid-column: 1 / -1; margin-top: 18px; }
-.p-ec { right: -170px; top: -150px; --rot: -14deg; }
+.p-ec { left: 430px; top: 330px; width: 480px; --rot: -10deg; }
+.station.end > :not(.peek) { position: relative; z-index: 1; }
 .station.wide { width: 780px; }
 .station.wide .peek, .station.svc .peek { z-index: 0; }
 
